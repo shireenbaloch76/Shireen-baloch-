@@ -1,0 +1,6 @@
+{
+  "name": "EcoMinds: Global & Regional MNP Exposure Tracker",
+  "description": "An interactive tracker for Global and District Panjgur MNP (Micro- and Nanoplastics) exposure, featuring habit questionnaire scoring, an interactive human organ diagnostic risks visualizer, and low-cost mitigation strategies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

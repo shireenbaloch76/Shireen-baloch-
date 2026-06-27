@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Global background and slate neutral overrides (Elegant Clinical Light Theme) */
+  --color-slate-955: #f1f5f9; /* Soft winter background */
+  --color-slate-950: #ffffff; /* Pristine white card / container wells */
+  --color-slate-900: #f8fafc; /* Crisp, slightly lighter slate inner well */
+  --color-slate-800: #e2e8f0; /* Soft steel border delimiters */
+  --color-slate-700: #cbd5e1; /* Secondary medium border outlines */
+  --color-slate-500: #64748b; /* Soft slate helper text */
+  --color-slate-400: #475569; /* Balanced charcoal reader text */
+  --color-slate-300: #334155; /* Secondary deep charcoal label text */
+  --color-slate-200: #1e293b; /* Primary dark slate header text */
+  --color-slate-100: #0f172a; /* Display black high-contrast titles */
+
+  /* Global primary color overrides (Vibrant Clinical Teal) */
+  --color-teal-300: #0d9488; /* Active medical teal */
+  --color-teal-400: #0f766e; /* Deep clinical teal accent */
+  --color-teal-500: #115e59; /* Dark surgical teal status */
+  --color-teal-950: #f0fdfa; /* Soft mint-green light backdrop */
+
+  /* Advanced diagnostics color overrides (Dynamic Clinical Ocean Blue) */
+  --color-sky-400: #0284c7; /* Dynamic clinical blue text */
+  --color-sky-500: #0369a1; /* Deep ocean sky blue highlights */
+
+  /* High-risk exposure markers (High-contrast warning colors) */
+  --color-amber-300: #d97706; /* High-contrast warning amber */
+  --color-amber-400: #b45309; /* Warm biological terracotta warnings */
+  --color-amber-950: #fef3c7; /* Delicate soft gold highlight backdrop */
+}
+
+@layer utilities {
+  /* Glowing or pulsing animations representing diagnostic signals */
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.15); }
+  }
+
+  @keyframes pulseFast {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.3); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .animate-scanline {
+    animation: scanline 8s linear infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulseSlow 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-fast {
+    animation: pulseFast 1.5s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  }
+}
+
+/* Custom scrollbars for details panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
